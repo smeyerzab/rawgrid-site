@@ -25,7 +25,7 @@
     "viz": "grid",
     "logo": "assets/img/rawgrid-mark.svg",
     "contact": "",
-    "formEndpoint": "",
+    "formEndpoint": "https://formspree.io/f/xljbqbyd",
     "hero": {
       "title": "Benchmarking Drivers Alignment",
       "sub": "Sample plant · 10 of 20 areas · scores 1–4",
@@ -61,6 +61,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="RawGrid home"><img src="assets/img/rawgrid-mark.svg" alt="" width="39" height="34"><span class="wordmark">RawGrid</span></a>
     <span class="audience">Manufacturing</span>
+    <a class="btn btn-small" href="#notify">Notify me</a>
   </div>
 </header>
 
@@ -75,6 +76,14 @@
         <p class="hero-source">(Gallup, SBA)</p>
         <p class="lede">COOs, MPs, GPs, and HR leaders order 1 of 3 assessment types: leadership development, talent management, or employee engagement in a selected area of HR or Operations. Raw Grid software assesses the gap between input and benchmarks and builds a Systems of Actions prioritized for 90-, 180-, and 240-day plans. Ready for deployment within 12 hours of survey closing.</p>
         <p class="subline">Fast and easy. No consultants.</p>
+        <form class="notify" data-status="hero-status" novalidate>
+          <label class="sr-only" for="hero-email">Work email</label>
+          <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="Work email" required>
+          <input type="hidden" name="brand" value="RawGrid">
+          <button class="btn" type="submit">Let me know when it’s ready</button>
+        </form>
+        <p class="form-status" id="hero-status" role="status" aria-live="polite"></p>
+        <p class="form-note">Email only. You will receive one message when the beta opens</p>
         <ul class="proof-chips" aria-label="Traction">
           <li><strong>$110K</strong> in paid pilots. <strong>400+</strong> manufacturers on beta letters of intent</li>
         </ul>
@@ -177,6 +186,20 @@
     </div>
   </section>
 
+  <!-- Final CTA -->
+  <section class="section final" id="notify" aria-labelledby="final-title">
+    <div class="wrap">
+      <h2 id="final-title">Be first in line for the beta.</h2>
+      <p class="lede">One email when RawGrid opens to new manufacturers. Nothing else.</p>
+      <form class="notify" data-status="final-status" novalidate>
+        <label class="sr-only" for="final-email">Work email</label>
+        <input id="final-email" name="email" type="email" autocomplete="email" placeholder="Work email" required>
+        <input type="hidden" name="brand" value="RawGrid">
+        <button class="btn" type="submit">Let me know when it’s ready</button>
+      </form>
+      <p class="form-status" id="final-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
