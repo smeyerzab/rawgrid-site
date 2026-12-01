@@ -1,0 +1,135 @@
+/* RawGrid skin: navy + orange from the deck and logo. Wordmark in Georgia, as in the deck. */
+:root {
+  --navy: #0B2447;
+  --navy-2: #13315C;
+  --orange: #E69138;
+  --pale: #C5DEF7;
+
+  --bg: #F5F3EE;
+  --surface: #FFFFFF;
+  --surface-2: #F6F7F9;
+  --surface-alt: #ECEFF3;
+  --ink: #0B2447;
+  --ink-2: #44546B;
+  --ink-3: #66748A;
+  --heading: #0B2447;
+  --line: #DCE1E8;
+  --line-strong: #B9C3D0;
+  --track: #EDF0F4;
+
+  --accent: #E69138;
+  --accent-ink: #A2560D;
+  --accent-soft: #FDF0E1;
+  --accent-soft-line: #F3D3AE;
+  --on-accent: #0B2447;
+  --focus: #E69138;
+
+  --cta: #E69138;
+  --cta-hover: #F0A04F;
+  --cta-ink: #0B2447;
+
+  --hero-bg: #0B2447;
+  --hero-ink: #E4EBF5;
+  --hero-ink-2: #B8C6D9;
+  --hero-heading: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --input-line: #FFFFFF;
+  --input-ink: #0B2447;
+
+  --topbar-bg: rgba(11, 36, 71, .96);
+  --topbar-line: rgba(255, 255, 255, .08);
+  --topbar-ink: #FFFFFF;
+
+  --chrome-bg: #0B2447;
+  --chrome-ink: #FFFFFF;
+  --note-bg: #EAF2FB;
+  --note-ink: #13315C;
+  --step-bg: #0B2447;
+  --step-ink: #FFFFFF;
+  --avatar-bg: #0B2447;
+  --avatar-ink: #E69138;
+  --bar: #0B2447;
+  --plan-2: #13315C;
+  --plan-3: #8FB3DA;
+
+  --final-bg: #0B2447;
+  --final-ink: #E4EBF5;
+  --final-ink-2: #B8C6D9;
+  --final-heading: #FFFFFF;
+  --footer-bg: #081A35;
+  --footer-ink: #9FB0C7;
+
+  /* Old way vs new way timeline */
+  --old-1: #DCE1E8; --old-2: #CDD4DE; --old-3: #B9C3D0; --old-4: #A9B4C3;
+  --old-ink: #44546B; --old-ink-strong: #24364F;
+  --new-1: #E69138; --new-2: #EEA862; --new-3: #F4C48F; --new-ink: #0B2447; --new-pin: #0B2447;
+
+  /* Severity scale, matching the prototype's Critical → Excellent bands */
+  --sev-1: #B4441F; --sev-2: #E69138; --sev-3: #F2CC98; --sev-4: #9BBCE0; --sev-5: #2D5D93;
+  --raw: #E3E7EC;
+  --gap-wide-bg: #FBE3D9; --gap-wide-ink: #93330F;
+  --gap-mid-bg: #FDF0E1; --gap-mid-ink: #8A4B0C;
+  --gap-ok-bg: #E4EEF8; --gap-ok-ink: #24507F;
+
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display-weight: 600;
+  --radius-btn: 8px;
+  --radius-card: 14px;
+}
+
+.wordmark { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1; }
+.wordmark-sm { font-size: 1.0625rem; }
+
+/* Hero: navy with a faint grid, the brand's namesake */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(197, 222, 247, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 222, 247, .07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 78% 40%, #000 0%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 80% at 78% 40%, #000 0%, transparent 75%);
+}
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: .9375rem; color: var(--pale); }
+.hero-kicker::before { content: ""; width: 18px; height: 2px; background: var(--orange); }
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero .form-status { color: var(--pale); }
+.final .form-status { color: var(--pale); }
+
+.kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+.kicker::before { content: ""; width: 10px; height: 10px; background: var(--orange); border-radius: 2px; box-shadow: 13px 0 0 var(--navy); margin-right: 13px; }
+
+/* ---------- Alignment grid (hero visual) ---------- */
+.agrid { padding: 8px 12px 10px; }
+.agrid-cols, .agrid-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 40px) 78px; align-items: center; gap: 6px; }
+.agrid-cols { padding: 6px 8px 8px; font-family: var(--font-mono); font-size: .6875rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .03em; }
+.agrid-cols span:not(:first-child) { text-align: center; }
+.agrid-cols span:last-child { text-align: right; }
+.agrid-row { width: 100%; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; position: relative; transition: background-color .2s; }
+.agrid-row:hover { background: var(--surface-2); }
+.agrid-row[aria-pressed="true"] { background: var(--accent-soft); }
+.agrid-row[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--orange); }
+.agrid-name { font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agrid-cell { display: block; height: 22px; border-radius: 4px; background: var(--raw); transition: background-color .45s ease var(--d, 0ms); }
+.is-filled .agrid-cell[data-sev="0"] { background: var(--sev-1); }
+.is-filled .agrid-cell[data-sev="1"] { background: var(--sev-2); }
+.is-filled .agrid-cell[data-sev="2"] { background: var(--sev-3); }
+.is-filled .agrid-cell[data-sev="3"] { background: var(--sev-4); }
+.is-filled .agrid-cell[data-sev="4"] { background: var(--sev-5); }
+.agrid-gap { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.agrid-gapbar { display: block; height: 6px; width: calc(var(--g) * 40px); border-radius: 3px; background: var(--line-strong); transform-origin: right; transform: scaleX(0); transition: transform .5s var(--ease) var(--d, 0ms); }
+.is-filled .agrid-gapbar { transform: scaleX(1); }
+.agrid-gap.wide .agrid-gapbar { background: var(--sev-1); }
+.agrid-gap.gap .agrid-gapbar { background: var(--orange); }
+.agrid-gapnum { font-family: var(--font-mono); font-size: .75rem; width: 24px; text-align: right; color: var(--ink-2); }
+.agrid-gap.wide .agrid-gapnum { color: var(--gap-wide-ink); font-weight: 500; }
+@media (max-width: 420px) {
+  .agrid-cols, .agrid-row { grid-template-columns: minmax(0, 1fr) repeat(3, 28px) 58px; gap: 4px; }
+  .agrid-gapbar { width: calc(var(--g) * 26px); }
+}
+
+/* Final page */
+:root { --assess-line: rgba(197, 222, 247, .35); --assess-bg: rgba(197, 222, 247, .06); --assess-ink: #FFFFFF; }
+.hero .proof-chips, .hero .form-note, .hero-source { color: var(--pale); }
