@@ -133,3 +133,8 @@
 /* Final page */
 :root { --assess-line: rgba(197, 222, 247, .35); --assess-bg: rgba(197, 222, 247, .06); --assess-ink: #FFFFFF; }
 .hero .proof-chips, .hero .form-note, .hero-source { color: var(--pale); }
+
+/* Hero: CTA line set apart from the headline block; traction below it; caption over the chart */
+.hero .subline { margin-top: 40px; }
+.hero .subline + .proof-chips { margin-top: 12px; }
+.viz-caption { margin: 0 0 10px; font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .02em; color: var(--pale); }
