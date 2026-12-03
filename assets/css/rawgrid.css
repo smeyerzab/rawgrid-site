@@ -136,3 +136,6 @@
 
 /* Hero: caption over the chart */
 .viz-caption { margin: 0 0 10px; font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .02em; color: var(--pale); }
+
+/* Hero CTA: one inch (96px) of space above the form */
+.hero .notify { margin-top: 96px; }
